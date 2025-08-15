@@ -1,0 +1,46 @@
+import { Link } from "react-router-dom";
+import { services } from "../../data";
+
+const ServiceSection = () => {
+  return (
+    <section className="service-section fix section-padding">
+      <div className="container">
+        <div className="section-title text-center">
+          <span className="">Welcome to SEOZ</span>
+          <h2 className="char-animation">
+            Generating New <br />
+            Customers Via Online Mode
+          </h2>
+          <p className="mt-3">
+            Welcome to SEOZ your trusted partner for comprehensive SEO and
+            digital marketing solutions. With <br /> our proven expertise and
+            innovative strategies the digital landscape.
+          </p>
+        </div>
+        <div className="row">
+          {services.slice(0, 4).map((service, index) => (
+            <div key={service.id} className="col-xl-3 col-lg-4 col-md-6">
+              <div
+                className={`service-card-items-1 ${
+                  index % 2 === 0 ? "item_right_1" : "item_left_1"
+                }`}
+              >
+                <div className={`service-icon color-${index + 1}`}>
+                  <i className={service.iconClass}></i>
+                </div>
+                <div className="service-content">
+                  <h3>
+                    <Link to={`/service/${service.slug}`}>{service.title}</Link>
+                  </h3>
+                  <p>{service.description.slice(0, 70)}...</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServiceSection;
